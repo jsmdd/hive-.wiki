@@ -5,7 +5,7 @@
 操作类型：所有基本类型
 描述: 如果表达式A与表达式B相等，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where 1=1;
+hive> select 1 from jsm_dd where 1=1;
 1
 
 
@@ -15,7 +15,7 @@ hive> select 1 from lxw_dual where 1=1;
 操作类型: 所有基本类型
 描述: 如果表达式A为NULL，或者表达式B为NULL，返回NULL；如果表达式A与表达式B不相等，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where 1 <> 2;
+hive> select 1 from jsm_dd where 1 <> 2;
 1
 
 
@@ -25,7 +25,7 @@ hive> select 1 from lxw_dual where 1 <> 2;
 操作类型: 所有基本类型
 描述: 如果表达式A为NULL，或者表达式B为NULL，返回NULL；如果表达式A小于表达式B，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where 1 < 2;
+hive> select 1 from jsm_dd where 1 < 2;
 1
 
 
@@ -35,7 +35,7 @@ hive> select 1 from lxw_dual where 1 < 2;
 操作类型: 所有基本类型
 描述: 如果表达式A为NULL，或者表达式B为NULL，返回NULL；如果表达式A小于或者等于表达式B，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where 1 <= 1;
+hive> select 1 from jsm_dd where 1 <= 1;
 1
 
 
@@ -45,7 +45,7 @@ hive> select 1 from lxw_dual where 1 <= 1;
 操作类型: 所有基本类型
 描述: 如果表达式A为NULL，或者表达式B为NULL，返回NULL；如果表达式A大于表达式B，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where 2 > 1;
+hive> select 1 from jsm_dd where 2 > 1;
 1
 
 
@@ -55,13 +55,13 @@ hive> select 1 from lxw_dual where 2 > 1;
 操作类型: 所有基本类型
 描述: 如果表达式A为NULL，或者表达式B为NULL，返回NULL；如果表达式A大于或者等于表达式B，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where 1 >= 1;
+hive> select 1 from jsm_dd where 1 >= 1;
 1
 注意：String的比较要注意(常用的时间比较可以先to_date之后再比较)
-hive> select * from lxw_dual;
+hive> select * from jsm_dd;
 
 2011111209 00:00:00 2011111209
-hive> select a,b,a<b,a>b,a=b from lxw_dual;
+hive> select a,b,a<b,a>b,a=b from jsm_dd;
 2011111209 00:00:00 2011111209 false true false
 
 
@@ -71,7 +71,7 @@ hive> select a,b,a<b,a>b,a=b from lxw_dual;
 操作类型: 所有类型
 描述: 如果表达式A的值为NULL，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where null is null;
+hive> select 1 from jsm_dd where null is null;
 1
 
 
@@ -81,7 +81,7 @@ hive> select 1 from lxw_dual where null is null;
 操作类型: 所有类型
 描述: 如果表达式A的值为NULL，则为FALSE；否则为TRUE
 举例：
-hive> select 1 from lxw_dual where 1 is not null;
+hive> select 1 from jsm_dd where 1 is not null;
 1
 
 
@@ -91,12 +91,12 @@ hive> select 1 from lxw_dual where 1 is not null;
 操作类型: strings
 描述: 如果字符串A或者字符串B为NULL，则返回NULL；如果字符串A符合表达式B 的正则语法，则为TRUE；否则为FALSE。B中字符"_"表示任意单个字符，而字符"%"表示任意数量的字符。
 举例：
-hive> select 1 from lxw_dual where 'football' like 'foot%';
+hive> select 1 from jsm_dd where 'football' like 'foot%';
 1
-hive> select 1 from lxw_dual where 'football' like 'foot____';
+hive> select 1 from jsm_dd where 'football' like 'foot____';
 1
 注意：否定比较时候用NOT A LIKE B
-hive> select 1 from lxw_dual where NOT 'football' like 'fff%';
+hive> select 1 from jsm_dd where NOT 'football' like 'fff%';
 1
 
 
@@ -106,12 +106,12 @@ hive> select 1 from lxw_dual where NOT 'football' like 'fff%';
 操作类型: strings
 描述: 如果字符串A或者字符串B为NULL，则返回NULL；如果字符串A符合JAVA正则表达式B的正则语法，则为TRUE；否则为FALSE。
 举例：
-hive> select 1 from lxw_dual where 'footbar' rlike '^f.*r$';
+hive> select 1 from jsm_dd where 'footbar' rlike '^f.*r$';
 1
 注意：判断一个字符串是否全为数字：
-hive>select 1 from lxw_dual where '123456' rlike '^\\d+$';
+hive>select 1 from jsm_dd where '123456' rlike '^\\d+$';
 1
-hive> select 1 from lxw_dual where '123456aa' rlike '^\\d+$';
+hive> select 1 from jsm_dd where '123456aa' rlike '^\\d+$';
 
 
 11. REGEXP操作: REGEXP
@@ -120,7 +120,7 @@ hive> select 1 from lxw_dual where '123456aa' rlike '^\\d+$';
 操作类型: strings
 描述: 功能与RLIKE相同
 举例：
-hive> select 1 from lxw_dual where 'footbar' REGEXP '^f.*r$';
+hive> select 1 from jsm_dd where 'footbar' REGEXP '^f.*r$';
 1
 
 
@@ -131,10 +131,10 @@ hive> select 1 from lxw_dual where 'footbar' REGEXP '^f.*r$';
 操作类型：所有数值类型
 说明：返回A与B相加的结果。结果的数值类型等于A的类型和B的类型的最小父类型（详见数据类型的继承关系）。比如，int + int 一般结果为int类型，而int + double 一般结果为double类型
 举例：
-hive> select 1 + 9 from lxw_dual;
+hive> select 1 + 9 from jsm_dd;
 10
-hive> create table lxw_dual as select 1 + 1.2 from lxw_dual;
-hive> describe lxw_dual;
+hive> create table jsm_dd as select 1 + 1.2 from jsm_dd;
+hive> describe jsm_dd;
 _c0 double
 
 
@@ -144,10 +144,10 @@ _c0 double
 操作类型：所有数值类型
 说明：返回A与B相减的结果。结果的数值类型等于A的类型和B的类型的最小父类型（详见数据类型的继承关系）。比如，int – int 一般结果为int类型，而int – double 一般结果为double类型
 举例：
-hive> select 10 – 5 from lxw_dual;
+hive> select 10 – 5 from jsm_dd;
 5
-hive> create table lxw_dual as select 5.6 – 4 from lxw_dual;
-hive> describe lxw_dual;
+hive> create table jsm_dd as select 5.6 – 4 from jsm_dd;
+hive> describe jsm_dd;
 _c0 double
 
 
@@ -157,7 +157,7 @@ _c0 double
 操作类型：所有数值类型
 说明：返回A与B相乘的结果。结果的数值类型等于A的类型和B的类型的最小父类型（详见数据类型的继承关系）。注意，如果A乘以B的结果超过默认结果类型的数值范围，则需要通过cast将结果转换成范围更大的数值类型
 举例：
-hive> select 40 * 5 from lxw_dual;
+hive> select 40 * 5 from jsm_dd;
 200
 
 
@@ -167,12 +167,12 @@ hive> select 40 * 5 from lxw_dual;
 操作类型：所有数值类型
 说明：返回A除以B的结果。结果的数值类型为double
 举例：
-hive> select 40 / 5 from lxw_dual;
+hive> select 40 / 5 from jsm_dd;
 8.0
 注意：hive中最高精度的数据类型是double,只精确到小数点后16位，在做除法运算的时候要特别注意
-hive>select ceil(28.0/6.999999999999999999999) from lxw_dual limit 1;
+hive>select ceil(28.0/6.999999999999999999999) from jsm_dd limit 1;
 结果为4
-hive>select ceil(28.0/6.99999999999999) from lxw_dual limit 1;
+hive>select ceil(28.0/6.99999999999999) from jsm_dd limit 1;
 结果为5
 
 
@@ -182,12 +182,12 @@ hive>select ceil(28.0/6.99999999999999) from lxw_dual limit 1;
 操作类型：所有数值类型
 说明：返回A除以B的余数。结果的数值类型等于A的类型和B的类型的最小父类型（详见数据类型的继承关系）。
 举例：
-hive> select 41 % 5 from lxw_dual;
+hive> select 41 % 5 from jsm_dd;
 1
-hive> select 8.4 % 4 from lxw_dual;
+hive> select 8.4 % 4 from jsm_dd;
 0.40000000000000036
 注意：精度在hive中是个很大的问题，类似这样的操作最好通过round指定精度
-hive> select round(8.4 % 4 , 2) from lxw_dual;
+hive> select round(8.4 % 4 , 2) from jsm_dd;
 0.4
 返回目录 
 
@@ -197,9 +197,9 @@ hive> select round(8.4 % 4 , 2) from lxw_dual;
 操作类型：所有数值类型
 说明：返回A和B按位进行与操作的结果。结果的数值类型等于A的类型和B的类型的最小父类型（详见数据类型的继承关系）。
 举例：
-hive> select 4 & 8 from lxw_dual;
+hive> select 4 & 8 from jsm_dd;
 0
-hive> select 6 & 4 from lxw_dual;
+hive> select 6 & 4 from jsm_dd;
 4
 
 
@@ -209,9 +209,9 @@ hive> select 6 & 4 from lxw_dual;
 操作类型：所有数值类型
 说明：返回A和B按位进行或操作的结果。结果的数值类型等于A的类型和B的类型的最小父类型（详见数据类型的继承关系）。
 举例：
-hive> select 4 | 8 from lxw_dual;
+hive> select 4 | 8 from jsm_dd;
 12
-hive> select 6 | 8 from lxw_dual;
+hive> select 6 | 8 from jsm_dd;
 14
 
 
@@ -221,9 +221,9 @@ hive> select 6 | 8 from lxw_dual;
 操作类型：所有数值类型
 说明：返回A和B按位进行异或操作的结果。结果的数值类型等于A的类型和B的类型的最小父类型（详见数据类型的继承关系）。
 举例：
-hive> select 4 ^ 8 from lxw_dual;
+hive> select 4 ^ 8 from jsm_dd;
 12
-hive> select 6 ^ 4 from lxw_dual;
+hive> select 6 ^ 4 from jsm_dd;
 2
 
 
@@ -233,9 +233,9 @@ hive> select 6 ^ 4 from lxw_dual;
 操作类型：所有数值类型
 说明：返回A按位取反操作的结果。结果的数值类型等于A的类型。
 举例：
-hive> select ~6 from lxw_dual;
+hive> select ~6 from jsm_dd;
 -7
-hive> select ~4 from lxw_dual;
+hive> select ~4 from jsm_dd;
 -5
 
 
@@ -246,7 +246,7 @@ hive> select ~4 from lxw_dual;
 操作类型：boolean
 说明：如果A和B均为TRUE，则为TRUE；否则为FALSE。如果A为NULL或B为NULL，则为NULL
 举例：
-hive> select 1 from lxw_dual where 1=1 and 2=2;
+hive> select 1 from jsm_dd where 1=1 and 2=2;
 1
 
 
@@ -256,7 +256,7 @@ hive> select 1 from lxw_dual where 1=1 and 2=2;
 操作类型：boolean
 说明：如果A为TRUE，或者B为TRUE，或者A和B均为TRUE，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where 1=2 or 2=2;
+hive> select 1 from jsm_dd where 1=2 or 2=2;
 1
 
 
@@ -266,7 +266,7 @@ hive> select 1 from lxw_dual where 1=2 or 2=2;
 操作类型：boolean
 说明：如果A为FALSE，或者A为NULL，则为TRUE；否则为FALSE
 举例：
-hive> select 1 from lxw_dual where not 1=2;
+hive> select 1 from jsm_dd where not 1=2;
 1
 
 
@@ -277,12 +277,12 @@ hive> select 1 from lxw_dual where not 1=2;
 返回值: BIGINT
 说明: 返回double类型的整数值部分 （遵循四舍五入）
 举例：
-hive> select round(3.1415926) from lxw_dual;
+hive> select round(3.1415926) from jsm_dd;
 3
-hive> select round(3.5) from lxw_dual;
+hive> select round(3.5) from jsm_dd;
 4
-hive> create table lxw_dual as select round(9542.158) from lxw_dual;
-hive> describe lxw_dual;
+hive> create table jsm_dd as select round(9542.158) from jsm_dd;
+hive> describe jsm_dd;
 _c0 bigint
 
 
@@ -292,7 +292,7 @@ _c0 bigint
 返回值: DOUBLE
 说明: 返回指定精度d的double类型
 举例：
-hive> select round(3.1415926,4) from lxw_dual;
+hive> select round(3.1415926,4) from jsm_dd;
 3.1416
 
 
@@ -302,9 +302,9 @@ hive> select round(3.1415926,4) from lxw_dual;
 返回值: BIGINT
 说明: 返回等于或者小于该double变量的最大的整数
 举例：
-hive> select floor(3.1415926) from lxw_dual;
+hive> select floor(3.1415926) from jsm_dd;
 3
-hive> select floor(25) from lxw_dual;
+hive> select floor(25) from jsm_dd;
 25
 
 
@@ -314,9 +314,9 @@ hive> select floor(25) from lxw_dual;
 返回值: BIGINT
 说明: 返回等于或者大于该double变量的最小的整数
 举例：
-hive> select ceil(3.1415926) from lxw_dual;
+hive> select ceil(3.1415926) from jsm_dd;
 4
-hive> select ceil(46) from lxw_dual;
+hive> select ceil(46) from jsm_dd;
 46
 
 
@@ -326,9 +326,9 @@ hive> select ceil(46) from lxw_dual;
 返回值: BIGINT
 说明: 与ceil功能相同
 举例：
-hive> select ceiling(3.1415926) from lxw_dual;
+hive> select ceiling(3.1415926) from jsm_dd;
 4
-hive> select ceiling(46) from lxw_dual;
+hive> select ceiling(46) from jsm_dd;
 46
 
 
@@ -338,13 +338,13 @@ hive> select ceiling(46) from lxw_dual;
 返回值: double
 说明: 返回一个0到1范围内的随机数。如果指定种子seed，则会等到一个稳定的随机数序列
 举例：
-hive> select rand() from lxw_dual;
+hive> select rand() from jsm_dd;
 0.5577432776034763
-hive> select rand() from lxw_dual;
+hive> select rand() from jsm_dd;
 0.6638336467363424
-hive> select rand(100) from lxw_dual;
+hive> select rand(100) from jsm_dd;
 0.7220096548596434
-hive> select rand(100) from lxw_dual;
+hive> select rand(100) from jsm_dd;
 0.7220096548596434
 返回目录 
 
@@ -354,14 +354,14 @@ hive> select rand(100) from lxw_dual;
 返回值: double
 说明: 返回自然对数e的a次方
 举例：
-hive> select exp(2) from lxw_dual;
+hive> select exp(2) from jsm_dd;
 7.38905609893065
 自然对数函数: ln
 语法: ln(double a)
 返回值: double
 说明: 返回a的自然对数
 举例：
-hive> select ln(7.38905609893065) from lxw_dual;
+hive> select ln(7.38905609893065) from jsm_dd;
 2.0
 
 
@@ -371,7 +371,7 @@ hive> select ln(7.38905609893065) from lxw_dual;
 返回值: double
 说明: 返回以10为底的a的对数
 举例：
-hive> select log10(100) from lxw_dual;
+hive> select log10(100) from jsm_dd;
 2.0
 
 
@@ -381,7 +381,7 @@ hive> select log10(100) from lxw_dual;
 返回值: double
 说明: 返回以2为底的a的对数
 举例：
-hive> select log2(8) from lxw_dual;
+hive> select log2(8) from jsm_dd;
 3.0
 
 
@@ -391,7 +391,7 @@ hive> select log2(8) from lxw_dual;
 返回值: double
 说明: 返回以base为底的a的对数
 举例：
-hive> select log(4,256) from lxw_dual;
+hive> select log(4,256) from jsm_dd;
 4.0
 
 
@@ -401,7 +401,7 @@ hive> select log(4,256) from lxw_dual;
 返回值: double
 说明: 返回a的p次幂
 举例：
-hive> select pow(2,4) from lxw_dual;
+hive> select pow(2,4) from jsm_dd;
 16.0
 
 
@@ -411,7 +411,7 @@ hive> select pow(2,4) from lxw_dual;
 返回值: double
 说明: 返回a的p次幂,与pow功能相同
 举例：
-hive> select power(2,4) from lxw_dual;
+hive> select power(2,4) from jsm_dd;
 16.0
 
 
@@ -421,7 +421,7 @@ hive> select power(2,4) from lxw_dual;
 返回值: double
 说明: 返回a的平方根
 举例：
-hive> select sqrt(16) from lxw_dual;
+hive> select sqrt(16) from jsm_dd;
 4.0
 
 
@@ -431,7 +431,7 @@ hive> select sqrt(16) from lxw_dual;
 返回值: string
 说明: 返回a的二进制代码表示
 举例：
-hive> select bin(7) from lxw_dual;
+hive> select bin(7) from jsm_dd;
 111
 
 
@@ -441,9 +441,9 @@ hive> select bin(7) from lxw_dual;
 返回值: string
 说明: 如果变量是int类型，那么返回a的十六进制表示；如果变量是string类型，则返回该字符串的十六进制表示
 举例：
-hive> select hex(17) from lxw_dual;
+hive> select hex(17) from jsm_dd;
 11
-hive> select hex('abc') from lxw_dual;
+hive> select hex('abc') from jsm_dd;
 616263
 
 
@@ -453,11 +453,11 @@ hive> select hex('abc') from lxw_dual;
 返回值: string
 说明: 返回该十六进制字符串所代码的字符串
 举例：
-hive> select unhex('616263') from lxw_dual;
+hive> select unhex('616263') from jsm_dd;
 abc
-hive> select unhex('11') from lxw_dual;
+hive> select unhex('11') from jsm_dd;
 -
-hive> select unhex(616263) from lxw_dual;
+hive> select unhex(616263) from jsm_dd;
 abc
 
 
@@ -467,9 +467,9 @@ abc
 返回值: string
 说明: 将数值num从from_base进制转化到to_base进制
 举例：
-hive> select conv(17,10,16) from lxw_dual;
+hive> select conv(17,10,16) from jsm_dd;
 11
-hive> select conv(17,10,2) from lxw_dual;
+hive> select conv(17,10,2) from jsm_dd;
 10001
 
 
@@ -479,9 +479,9 @@ hive> select conv(17,10,2) from lxw_dual;
 返回值: double int
 说明: 返回数值a的绝对值
 举例：
-hive> select abs(-3.9) from lxw_dual;
+hive> select abs(-3.9) from jsm_dd;
 3.9
-hive> select abs(10.9) from lxw_dual;
+hive> select abs(10.9) from jsm_dd;
 10.9
 
 
@@ -491,9 +491,9 @@ hive> select abs(10.9) from lxw_dual;
 返回值: int double
 说明: 返回正的a除以b的余数
 举例：
-hive> select pmod(9,4) from lxw_dual;
+hive> select pmod(9,4) from jsm_dd;
 1
-hive> select pmod(-9,4) from lxw_dual;
+hive> select pmod(-9,4) from jsm_dd;
 3
 
 
@@ -503,7 +503,7 @@ hive> select pmod(-9,4) from lxw_dual;
 返回值: double
 说明: 返回a的正弦值
 举例：
-hive> select sin(0.8) from lxw_dual;
+hive> select sin(0.8) from jsm_dd;
 0.7173560908995228
 
 
@@ -513,7 +513,7 @@ hive> select sin(0.8) from lxw_dual;
 返回值: double
 说明: 返回a的反正弦值
 举例：
-hive> select asin(0.7173560908995228) from lxw_dual;
+hive> select asin(0.7173560908995228) from jsm_dd;
 0.8
 
 
@@ -523,7 +523,7 @@ hive> select asin(0.7173560908995228) from lxw_dual;
 返回值: double
 说明: 返回a的余弦值
 举例：
-hive> select cos(0.9) from lxw_dual;
+hive> select cos(0.9) from jsm_dd;
 0.6216099682706644
 
 
@@ -533,7 +533,7 @@ hive> select cos(0.9) from lxw_dual;
 返回值: double
 说明: 返回a的反余弦值
 举例：
-hive> select acos(0.6216099682706644) from lxw_dual;
+hive> select acos(0.6216099682706644) from jsm_dd;
 0.9
 
 
@@ -543,9 +543,9 @@ hive> select acos(0.6216099682706644) from lxw_dual;
 返回值: int double
 说明: 返回a
 举例：
-hive> select positive(-10) from lxw_dual;
+hive> select positive(-10) from jsm_dd;
 -10
-hive> select positive(12) from lxw_dual;
+hive> select positive(12) from jsm_dd;
 12
 
 
@@ -555,9 +555,9 @@ hive> select positive(12) from lxw_dual;
 返回值: int double
 说明: 返回-a
 举例：
-hive> select negative(-5) from lxw_dual;
+hive> select negative(-5) from jsm_dd;
 5
-hive> select negative(8) from lxw_dual;
+hive> select negative(8) from jsm_dd;
 -8
 
 
@@ -568,12 +568,12 @@ hive> select negative(8) from lxw_dual;
 说明: 返回-a
 举例：
 
-hive>select instr('syranmo','s') from dual;
+hive>select instr('syranmo','s') from dd;
 
 1
-hive>select instr('syranmo','ra') from dual;
+hive>select instr('syranmo','ra') from dd;
 3
-hive>select instr('syran mo','a',1,2) from dual;
+hive>select instr('syran mo','a',1,2) from dd;
 0
 
 
@@ -591,7 +591,7 @@ hive>select instr('syran mo','a',1,2) from dual;
 
   返回：2743272264
 
-select instr('syranmo','s') from dual;
+select instr('syranmo','s') from dd;
 
 
 五、日期函数
@@ -601,7 +601,7 @@ select instr('syranmo','s') from dual;
 返回值: string
 说明: 转化UNIX时间戳（从1970-01-01 00:00:00 UTC到指定时间的秒数）到当前时区的时间格式
 举例：
-hive> select from_unixtime(1323308943,'yyyyMMdd') from lxw_dual;
+hive> select from_unixtime(1323308943,'yyyyMMdd') from jsm_dd;
 20111208
 
 
@@ -611,7 +611,7 @@ hive> select from_unixtime(1323308943,'yyyyMMdd') from lxw_dual;
 返回值: bigint
 说明: 获得当前时区的UNIX时间戳
 举例：
-hive> select unix_timestamp() from lxw_dual;
+hive> select unix_timestamp() from jsm_dd;
 1323309615
 
 
@@ -621,7 +621,7 @@ hive> select unix_timestamp() from lxw_dual;
 返回值: bigint
 说明: 转换格式为"yyyy-MM-dd HH:mm:ss"的日期到UNIX时间戳。如果转化失败，则返回0。
 举例：
-hive> select unix_timestamp('2011-12-07 13:01:03') from lxw_dual;
+hive> select unix_timestamp('2011-12-07 13:01:03') from jsm_dd;
 1323234063
 
 
@@ -631,7 +631,7 @@ hive> select unix_timestamp('2011-12-07 13:01:03') from lxw_dual;
 返回值: bigint
 说明: 转换pattern格式的日期到UNIX时间戳。如果转化失败，则返回0。
 举例：
-hive> select unix_timestamp('20111207 13:01:03','yyyyMMdd HH:mm:ss') from lxw_dual;
+hive> select unix_timestamp('20111207 13:01:03','yyyyMMdd HH:mm:ss') from jsm_dd;
 1323234063
 
 
@@ -641,7 +641,7 @@ hive> select unix_timestamp('20111207 13:01:03','yyyyMMdd HH:mm:ss') from lxw_du
 返回值: string
 说明: 返回日期时间字段中的日期部分。
 举例：
-hive> select to_date('2011-12-08 10:03:01') from lxw_dual;
+hive> select to_date('2011-12-08 10:03:01') from jsm_dd;
 2011-12-08
 
 
@@ -651,9 +651,9 @@ hive> select to_date('2011-12-08 10:03:01') from lxw_dual;
 返回值: int
 说明: 返回日期中的年。
 举例：
-hive> select year('2011-12-08 10:03:01') from lxw_dual;
+hive> select year('2011-12-08 10:03:01') from jsm_dd;
 2011
-hive> select year('2012-12-08') from lxw_dual;
+hive> select year('2012-12-08') from jsm_dd;
 2012
 
 
@@ -663,9 +663,9 @@ hive> select year('2012-12-08') from lxw_dual;
 返回值: int
 说明: 返回日期中的月份。
 举例：
-hive> select month('2011-12-08 10:03:01') from lxw_dual;
+hive> select month('2011-12-08 10:03:01') from jsm_dd;
 12
-hive> select month('2011-08-08') from lxw_dual;
+hive> select month('2011-08-08') from jsm_dd;
 8
 
 
@@ -675,9 +675,9 @@ hive> select month('2011-08-08') from lxw_dual;
 返回值: int
 说明: 返回日期中的天。
 举例：
-hive> select day('2011-12-08 10:03:01') from lxw_dual;
+hive> select day('2011-12-08 10:03:01') from jsm_dd;
 8
-hive> select day('2011-12-24') from lxw_dual;
+hive> select day('2011-12-24') from jsm_dd;
 24
 
 
@@ -687,7 +687,7 @@ hive> select day('2011-12-24') from lxw_dual;
 返回值: int
 说明: 返回日期中的小时。
 举例：
-hive> select hour('2011-12-08 10:03:01') from lxw_dual;
+hive> select hour('2011-12-08 10:03:01') from jsm_dd;
 10
 
 
@@ -697,7 +697,7 @@ hive> select hour('2011-12-08 10:03:01') from lxw_dual;
 返回值: int
 说明: 返回日期中的分钟。
 举例：
-hive> select minute('2011-12-08 10:03:01') from lxw_dual;
+hive> select minute('2011-12-08 10:03:01') from jsm_dd;
 3
 
 
@@ -707,7 +707,7 @@ hive> select minute('2011-12-08 10:03:01') from lxw_dual;
 返回值: int
 说明: 返回日期中的秒。
 举例：
-hive> select second('2011-12-08 10:03:01') from lxw_dual;
+hive> select second('2011-12-08 10:03:01') from jsm_dd;
 1
 
 
@@ -717,7 +717,7 @@ hive> select second('2011-12-08 10:03:01') from lxw_dual;
 返回值: int
 说明: 返回日期在当前的周数。
 举例：
-hive> select weekofyear('2011-12-08 10:03:01') from lxw_dual;
+hive> select weekofyear('2011-12-08 10:03:01') from jsm_dd;
 49
 
 
@@ -727,7 +727,7 @@ hive> select weekofyear('2011-12-08 10:03:01') from lxw_dual;
 返回值: int
 说明: 返回结束日期减去开始日期的天数。
 举例：
-hive> select datediff('2012-12-08','2012-05-09') from lxw_dual;
+hive> select datediff('2012-12-08','2012-05-09') from jsm_dd;
 213
 
 
@@ -737,7 +737,7 @@ hive> select datediff('2012-12-08','2012-05-09') from lxw_dual;
 返回值: string
 说明: 返回开始日期startdate增加days天后的日期。
 举例：
-hive> select date_add('2012-12-08',10) from lxw_dual;
+hive> select date_add('2012-12-08',10) from jsm_dd;
 2012-12-18
 
 
@@ -747,7 +747,7 @@ hive> select date_add('2012-12-08',10) from lxw_dual;
 返回值: string
 说明: 返回开始日期startdate减少days天后的日期。
 举例：
-hive> select date_sub('2012-12-08',10) from lxw_dual;
+hive> select date_sub('2012-12-08',10) from jsm_dd;
 2012-11-28
 
 
@@ -780,9 +780,9 @@ hive> select date_sub('2012-12-08',10) from lxw_dual;
 返回值: T
 说明: 当条件testCondition为TRUE时，返回valueTrue；否则返回valueFalseOrNull
 举例：
-hive> select if(1=2,100,200) from lxw_dual;
+hive> select if(1=2,100,200) from jsm_dd;
 200
-hive> select if(1=1,100,200) from lxw_dual;
+hive> select if(1=1,100,200) from jsm_dd;
 100
 
 
@@ -792,7 +792,7 @@ hive> select if(1=1,100,200) from lxw_dual;
 返回值: T
 说明: 返回参数中的第一个非空值；如果所有值都为NULL，那么返回NULL
 举例：
-hive> select COALESCE(null,'100','50′) from lxw_dual;
+hive> select COALESCE(null,'100','50′) from jsm_dd;
 100
 
 
@@ -802,9 +802,9 @@ hive> select COALESCE(null,'100','50′) from lxw_dual;
 返回值: T
 说明：如果a等于b，那么返回c；如果a等于d，那么返回e；否则返回f
 举例：
-hive> Select case 100 when 50 then 'tom' when 100 then 'mary' else 'tim' end from lxw_dual;
+hive> Select case 100 when 50 then 'tom' when 100 then 'mary' else 'tim' end from jsm_dd;
 mary
-hive> Select case 200 when 50 then 'tom' when 100 then 'mary' else 'tim' end from lxw_dual;
+hive> Select case 200 when 50 then 'tom' when 100 then 'mary' else 'tim' end from jsm_dd;
 tim
 
 
@@ -814,9 +814,9 @@ tim
 返回值: T
 说明：如果a为TRUE,则返回b；如果c为TRUE，则返回d；否则返回e
 举例：
-hive> select case when 1=2 then 'tom' when 2=2 then 'mary' else 'tim' end from lxw_dual;
+hive> select case when 1=2 then 'tom' when 2=2 then 'mary' else 'tim' end from jsm_dd;
 mary
-hive> select case when 1=1 then 'tom' when 2=2 then 'mary' else 'tim' end from lxw_dual;
+hive> select case when 1=1 then 'tom' when 2=2 then 'mary' else 'tim' end from jsm_dd;
 tom
 
 
@@ -827,7 +827,7 @@ tom
 返回值: int
 说明：返回字符串A的长度
 举例：
-hive> select length('abcedfg') from lxw_dual;
+hive> select length('abcedfg') from jsm_dd;
 7
 
 
@@ -837,7 +837,7 @@ hive> select length('abcedfg') from lxw_dual;
 返回值: string
 说明：返回字符串A的反转结果
 举例：
-hive> select reverse(abcedfg') from lxw_dual;
+hive> select reverse(abcedfg') from jsm_dd;
 gfdecba
 
 
@@ -847,7 +847,7 @@ gfdecba
 返回值: string
 说明：返回输入字符串连接后的结果，支持任意个输入字符串
 举例：
-hive> select concat('abc','def','gh') from lxw_dual;
+hive> select concat('abc','def','gh') from jsm_dd;
 abcdefgh
 
 
@@ -857,7 +857,7 @@ abcdefgh
 返回值: string
 说明：返回输入字符串连接后的结果，SEP表示各个字符串间的分隔符
 举例：
-hive> select concat_ws(',','abc','def','gh') from lxw_dual;
+hive> select concat_ws(',','abc','def','gh') from jsm_dd;
 abc,def,gh
 
 
@@ -867,11 +867,11 @@ abc,def,gh
 返回值: string
 说明：返回字符串A从start位置到结尾的字符串
 举例：
-hive> select substr('abcde',3) from lxw_dual;
+hive> select substr('abcde',3) from jsm_dd;
 cde
-hive> select substring('abcde',3) from lxw_dual;
+hive> select substring('abcde',3) from jsm_dd;
 cde
-hive> select substr('abcde',-1) from lxw_dual; （和ORACLE相同）
+hive> select substr('abcde',-1) from jsm_dd; （和ORACLE相同）
 e
 
 
@@ -881,11 +881,11 @@ e
 返回值: string
 说明：返回字符串A从start位置开始，长度为len的字符串
 举例：
-hive> select substr('abcde',3,2) from lxw_dual;
+hive> select substr('abcde',3,2) from jsm_dd;
 cd
-hive> select substring('abcde',3,2) from lxw_dual;
+hive> select substring('abcde',3,2) from jsm_dd;
 cd
-hive>select substring('abcde',-2,2) from lxw_dual;
+hive>select substring('abcde',-2,2) from jsm_dd;
 de
 
 
@@ -895,9 +895,9 @@ de
 返回值: string
 说明：返回字符串A的大写格式
 举例：
-hive> select upper('abSEd') from lxw_dual;
+hive> select upper('abSEd') from jsm_dd;
 
-hive> select ucase('abSEd') from lxw_dual;
+hive> select ucase('abSEd') from jsm_dd;
 
 
 8. 字符串转小写函数：lower,lcase
@@ -906,9 +906,9 @@ hive> select ucase('abSEd') from lxw_dual;
 返回值: string
 说明：返回字符串A的小写格式
 举例：
-hive> select lower('abSEd') from lxw_dual;
+hive> select lower('abSEd') from jsm_dd;
 absed
-hive> select lcase('abSEd') from lxw_dual;
+hive> select lcase('abSEd') from jsm_dd;
 absed
 
 
@@ -918,7 +918,7 @@ absed
 返回值: string
 说明：去除字符串两边的空格
 举例：
-hive> select trim(' abc ') from lxw_dual;
+hive> select trim(' abc ') from jsm_dd;
 abc
 
 
@@ -928,7 +928,7 @@ abc
 返回值: string
 说明：去除字符串左边的空格
 举例：
-hive> select ltrim(' abc ') from lxw_dual;
+hive> select ltrim(' abc ') from jsm_dd;
 abc
 
 
@@ -938,7 +938,7 @@ abc
 返回值: string
 说明：去除字符串右边的空格
 举例：
-hive> select rtrim(' abc ') from lxw_dual;
+hive> select rtrim(' abc ') from jsm_dd;
 abc
 
 
@@ -948,7 +948,7 @@ abc
 返回值: string
 说明：将字符串A中的符合java正则表达式B的部分替换为C。注意，在有些情况下要使用转义字符,类似oracle中的regexp_replace函数。
 举例：
-hive> select regexp_replace('foobar', 'oo|ar', '') from lxw_dual;
+hive> select regexp_replace('foobar', 'oo|ar', '') from jsm_dd;
 fb
 
 
@@ -958,11 +958,11 @@ fb
 返回值: string
 说明：将字符串subject按照pattern正则表达式的规则拆分，返回index指定的字符。
 举例：
-hive> select regexp_extract('foothebar', 'foo(.*?)(bar)', 1) from lxw_dual;
+hive> select regexp_extract('foothebar', 'foo(.*?)(bar)', 1) from jsm_dd;
 the
-hive> select regexp_extract('foothebar', 'foo(.*?)(bar)', 2) from lxw_dual;
+hive> select regexp_extract('foothebar', 'foo(.*?)(bar)', 2) from jsm_dd;
 bar
-hive> select regexp_extract('foothebar', 'foo(.*?)(bar)', 0) from lxw_dual;
+hive> select regexp_extract('foothebar', 'foo(.*?)(bar)', 0) from jsm_dd;
 foothebar
 注意，在有些情况下要使用转义字符，下面的等号要用双竖线转义，这是java正则表达式的规则。
 select data_field,
@@ -982,9 +982,9 @@ where pt = '2012-03-26' limit 2;
 返回值: string
 说明：返回URL中指定的部分。partToExtract的有效值为：HOST, PATH, QUERY, REF, PROTOCOL, AUTHORITY, FILE, and USERINFO.
 举例：
-hive> select parse_url('http://facebook.com/path1/p.php?k1=v1&k2=v2#Ref1', 'HOST') from lxw_dual;
+hive> select parse_url('http://facebook.com/path1/p.php?k1=v1&k2=v2#Ref1', 'HOST') from jsm_dd;
 facebook.com
-hive> select parse_url('http://facebook.com/path1/p.php?k1=v1&k2=v2#Ref1', 'QUERY', 'k1') from lxw_dual;
+hive> select parse_url('http://facebook.com/path1/p.php?k1=v1&k2=v2#Ref1', 'QUERY', 'k1') from jsm_dd;
 v1
 
 
@@ -995,11 +995,11 @@ v1
 说明：解析json的字符串json_string,返回path指定的内容。如果输入的json字符串无效，那么返回NULL。
 举例：
 
-hive>select get_json_object(get_json_object('{"store":{"fruit":[{"weight":8,"type":"apple"},{"weight":9,"type":"pear"}],"bicycle":{"price":19.95,"color":"red"}},"email":"amy@only_for_json_udf_test.net","owner":"amy"}','$.store'),'$.owner') from default.dual;
+hive>select get_json_object(get_json_object('{"store":{"fruit":[{"weight":8,"type":"apple"},{"weight":9,"type":"pear"}],"bicycle":{"price":19.95,"color":"red"}},"email":"amy@only_for_json_udf_test.net","owner":"amy"}','$.store'),'$.owner') from default.dd;
 amy
-hive>select get_json_object('{"store":{"fruit":[{"weight":8,"type":"apple"},{"weight":9,"type":"pear"}],"bicycle":{"price":19.95,"color":"red"}},"email":"amy@only_for_json_udf_test.net","owner":"amy"}','$.store.fruit[0]') from default.dual;
+hive>select get_json_object('{"store":{"fruit":[{"weight":8,"type":"apple"},{"weight":9,"type":"pear"}],"bicycle":{"price":19.95,"color":"red"}},"email":"amy@only_for_json_udf_test.net","owner":"amy"}','$.store.fruit[0]') from default.dd;
 {"weight":8,"type":"apple"}
-select get_json_object(get_json_object('{"store":{"fruit":[{"weight":8,"type":"apple"},{"weight":9,"type":"pear"}],"bicycle":{"price":19.95,"color":"red"}},"email":"amy@only_for_json_udf_test.net","owner":"amy"}','$.store'),'$.store.fruit[1].type') from default.dual;
+select get_json_object(get_json_object('{"store":{"fruit":[{"weight":8,"type":"apple"},{"weight":9,"type":"pear"}],"bicycle":{"price":19.95,"color":"red"}},"email":"amy@only_for_json_udf_test.net","owner":"amy"}','$.store'),'$.store.fruit[1].type') from default.dd;
 pear
 
 
@@ -1009,8 +1009,8 @@ pear
 返回值: string
 说明：返回长度为n的字符串
 举例：
-hive> select space(10) from lxw_dual;
-hive> select length(space(10)) from lxw_dual;
+hive> select space(10) from jsm_dd;
+hive> select length(space(10)) from jsm_dd;
 10
 
 
@@ -1020,7 +1020,7 @@ hive> select length(space(10)) from lxw_dual;
 返回值: string
 说明：返回重复n次后的str字符串
 举例：
-hive> select repeat('abc',5) from lxw_dual;
+hive> select repeat('abc',5) from jsm_dd;
 abcabcabcabcabc
 
 
@@ -1030,7 +1030,7 @@ abcabcabcabcabc
 返回值: int
 说明：返回字符串str第一个字符的ascii码
 举例：
-hive> select ascii('abcde') from lxw_dual;
+hive> select ascii('abcde') from jsm_dd;
 97
 
 
@@ -1040,7 +1040,7 @@ hive> select ascii('abcde') from lxw_dual;
 返回值: string
 说明：将str进行用pad进行左补足到len位
 举例：
-hive> select lpad('abc',10,'td') from lxw_dual;
+hive> select lpad('abc',10,'td') from jsm_dd;
 tdtdtdtabc
 注意：与GP，ORACLE不同，pad 不能默认
 
@@ -1054,7 +1054,7 @@ tdtdtdtabc
 返回值: string
 说明：将str进行用pad进行右补足到len位
 举例：
-hive> select rpad('abc',10,'td') from lxw_dual;
+hive> select rpad('abc',10,'td') from jsm_dd;
 abctdtdtdt
 
 
@@ -1064,10 +1064,10 @@ abctdtdtdt
 返回值: array
 说明: 按照pat字符串分割str，会返回分割后的字符串数组
 举例：
-hive> select split('abtcdtef','t') from lxw_dual;
+hive> select split('abtcdtef','t') from jsm_dd;
 ["ab","cd","ef"]
 
-hive> select split('abtcdtef','t')[0],split('abtcdtef','t')[1] from lxw_dual;
+hive> select split('abtcdtef','t')[0],split('abtcdtef','t')[1] from jsm_dd;
 ab cd
 
 
@@ -1077,9 +1077,9 @@ ab cd
 返回值: int
 说明: 返回str在strlist第一次出现的位置，strlist是用逗号分割的字符串。如果没有找该str字符，则返回0
 举例：
-hive> select find_in_set('ab','ef,ab,de') from lxw_dual;
+hive> select find_in_set('ab','ef,ab,de') from jsm_dd;
 2
-hive> select find_in_set('at','ef,ab,de') from lxw_dual;
+hive> select find_in_set('at','ef,ab,de') from jsm_dd;
 0
 
 
@@ -1090,9 +1090,9 @@ hive> select find_in_set('at','ef,ab,de') from lxw_dual;
 返回值: int
 说明: count(*)统计检索出的行的个数，包括NULL值的行；count(expr)返回指定字段的非空值的个数；count(DISTINCT expr[, expr_.])返回指定字段的不同的非空值的个数
 举例：
-hive> select count from lxw_dual;
+hive> select count from jsm_dd;
 20
-hive> select count(distinct t) from lxw_dual;
+hive> select count(distinct t) from jsm_dd;
 10
 
 
@@ -1102,9 +1102,9 @@ hive> select count(distinct t) from lxw_dual;
 返回值: double
 说明: sum(col)统计结果集中col的相加的结果；sum(DISTINCT col)统计结果中col不同值相加的结果
 举例：
-hive> select sum(t) from lxw_dual;
+hive> select sum(t) from jsm_dd;
 100
-hive> select sum(distinct t) from lxw_dual;
+hive> select sum(distinct t) from jsm_dd;
 70
 
 
@@ -1114,9 +1114,9 @@ hive> select sum(distinct t) from lxw_dual;
 返回值: double
 说明: avg(col)统计结果集中col的平均值；avg(DISTINCT col)统计结果中col不同值相加的平均值
 举例：
-hive> select avg(t) from lxw_dual;
+hive> select avg(t) from jsm_dd;
 50
-hive> select avg (distinct t) from lxw_dual;
+hive> select avg (distinct t) from jsm_dd;
 30
 
 
@@ -1126,7 +1126,7 @@ hive> select avg (distinct t) from lxw_dual;
 返回值: double
 说明: 统计结果集中col字段的最小值
 举例：
-hive> select min(t) from lxw_dual;
+hive> select min(t) from jsm_dd;
 20
 
 
@@ -1136,7 +1136,7 @@ hive> select min(t) from lxw_dual;
 返回值: double
 说明: 统计结果集中col字段的最大值
 举例：
-hive> select max(t) from lxw_dual;
+hive> select max(t) from jsm_dd;
 120
 
 
@@ -1186,7 +1186,7 @@ hive> select max(t) from lxw_dual;
 返回值: array<double>
 说明: 功能和上述类似，之后后面可以输入多个百分位数，返回类型也为array<double>，其中为对应的百分位数。
 举例：
-select percentile(score,<0.2,0.4>) from lxw_dual； 取0.2，0.4位置的数据
+select percentile(score,<0.2,0.4>) from jsm_dd； 取0.2，0.4位置的数据
 返回目录 
 
 12. 近似中位数函数: percentile_approx
@@ -1211,7 +1211,7 @@ select percentile(score,<0.2,0.4>) from lxw_dual； 取0.2，0.4位置的数据
 返回值: array<struct {'x','y'}>
 说明: 以b为基准计算col的直方图信息。
 举例：
-hive> select histogram_numeric(100,5) from lxw_dual;
+hive> select histogram_numeric(100,5) from jsm_dd;
 [{"x":100.0,"y":1.0}]
 
 
@@ -1221,10 +1221,10 @@ hive> select histogram_numeric(100,5) from lxw_dual;
 语法: map (key1, value1, key2, value2, …)
 说明：根据输入的key和value对构建map类型
 举例：
-hive> Create table lxw_test as select map('100','tom','200','mary') as t from lxw_dual;
-hive> describe lxw_test;
+hive> Create table jsm_test as select map('100','tom','200','mary') as t from jsm_dd;
+hive> describe jsm_test;
 t map<string,string>
-hive> select t from lxw_test;
+hive> select t from jsm_test;
 {"100":"tom","200":"mary"}
 
 
@@ -1233,10 +1233,10 @@ hive> select t from lxw_test;
 语法: struct(val1, val2, val3, …)
 说明：根据输入的参数构建结构体struct类型
 举例：
-hive> create table lxw_test as select struct('tom','mary','tim') as t from lxw_dual;
-hive> describe lxw_test;
+hive> create table jsm_test as select struct('tom','mary','tim') as t from jsm_dd;
+hive> describe jsm_test;
 t struct<col1:string,col2:string,col3:string>
-hive> select t from lxw_test;
+hive> select t from jsm_test;
 {"col1":"tom","col2":"mary","col3":"tim"}
 
 
@@ -1245,10 +1245,10 @@ hive> select t from lxw_test;
 语法: array(val1, val2, …)
 说明：根据输入的参数构建数组array类型
 举例：
-hive> create table lxw_test as select array("tom","mary","tim") as t from lxw_dual;
-hive> describe lxw_test;
+hive> create table jsm_test as select array("tom","mary","tim") as t from jsm_dd;
+hive> describe jsm_test;
 t array<string>
-hive> select t from lxw_test;
+hive> select t from jsm_test;
 ["tom","mary","tim"]
 
 
@@ -1259,8 +1259,8 @@ hive> select t from lxw_test;
 操作类型: A为array类型，n为int类型
 说明：返回数组A中的第n个变量值。数组的起始下标为0。比如，A是个值为['foo', 'bar']的数组类型，那么A[0]将返回'foo',而A[1]将返回'bar'
 举例：
-hive> create table lxw_test as select array("tom","mary","tim") as t from lxw_dual;
-hive> select t[0],t[1],t[2] from lxw_test;
+hive> create table jsm_test as select array("tom","mary","tim") as t from jsm_dd;
+hive> select t[0],t[1],t[2] from jsm_test;
 tom mary tim
 
 
@@ -1270,8 +1270,8 @@ tom mary tim
 操作类型: M为map类型，key为map中的key值
 说明：返回map类型M中，key值为指定值的value值。比如，M是值为{'f' -> 'foo', 'b' -> 'bar', 'all' -> 'foobar'}的map类型，那么M['all']将会返回'foobar'
 举例：
-hive> Create table lxw_test as select map('100','tom','200','mary') as t from lxw_dual;
-hive> select t['200'],t['100'] from lxw_test;
+hive> Create table jsm_test as select map('100','tom','200','mary') as t from jsm_dd;
+hive> select t['200'],t['100'] from jsm_test;
 mary tom
 
 
@@ -1281,10 +1281,10 @@ mary tom
 操作类型: S为struct类型
 说明：返回结构体S中的x字段。比如，对于结构体struct foobar {int foo, int bar}，foobar.foo返回结构体中的foo字段
 举例：
-hive> create table lxw_test as select struct('tom','mary','tim') as t from lxw_dual;
-hive> describe lxw_test;
+hive> create table jsm_test as select struct('tom','mary','tim') as t from jsm_dd;
+hive> describe jsm_test;
 t struct<col1:string,col2:string,col3:string>
-hive> select t.col1,t.col3 from lxw_test;
+hive> select t.col1,t.col3 from jsm_test;
 tom tim
 
 
@@ -1295,7 +1295,7 @@ Map类型长度函数: size(Map<K.V>)
 返回值: int
 说明: 返回map类型的长度
 举例：
-hive> select size(map('100','tom','101','mary')) from lxw_dual;
+hive> select size(map('100','tom','101','mary')) from jsm_dd;
 2
 
 
@@ -1305,7 +1305,7 @@ array类型长度函数: size(Array<T>)
 返回值: int
 说明: 返回array类型的长度
 举例：
-hive> select size(array('100','101','102','103')) from lxw_dual;
+hive> select size(array('100','101','102','103')) from jsm_dd;
 4
 
 
@@ -1316,7 +1316,7 @@ hive> select size(array('100','101','102','103')) from lxw_dual;
 返回值: Expected "=" to follow "type"
 说明: 返回array类型的长度
 举例：
-hive> select cast(1 as bigint) from lxw_dual;
+hive> select cast(1 as bigint) from jsm_dd;
 1
 
 
@@ -1408,7 +1408,7 @@ url,
 ROW_NUMBER() OVER(PARTITION BY cookieid ORDER BY createtime) AS rn,
 LAG(createtime,1,'1970-01-01 00:00:00') OVER(PARTITION BY cookieid ORDER BY createtime) AS last_1_time,
 LAG(createtime,2) OVER(PARTITION BY cookieid ORDER BY createtime) AS last_2_time
-FROM lxw1234;
+FROM jsm1234;
  
  
 cookieid createtime url rn last_1_time last_2_time
@@ -1450,7 +1450,7 @@ url,
 ROW_NUMBER() OVER(PARTITION BY cookieid ORDER BY createtime) AS rn,
 LEAD(createtime,1,'1970-01-01 00:00:00') OVER(PARTITION BY cookieid ORDER BY createtime) AS next_1_time,
 LEAD(createtime,2) OVER(PARTITION BY cookieid ORDER BY createtime) AS next_2_time
-FROM lxw1234;
+FROM jsm1234;
  
  
 cookieid createtime url rn next_1_time next_2_time
@@ -1480,7 +1480,7 @@ createtime,
 url,
 ROW_NUMBER() OVER(PARTITION BY cookieid ORDER BY createtime) AS rn,
 FIRST_VALUE(url) OVER(PARTITION BY cookieid ORDER BY createtime) AS first1
-FROM lxw1234;
+FROM jsm1234;
  
 cookieid createtime url rn first1
 ---------------------------------------------------------
@@ -1507,7 +1507,7 @@ createtime,
 url,
 ROW_NUMBER() OVER(PARTITION BY cookieid ORDER BY createtime) AS rn,
 LAST_VALUE(url) OVER(PARTITION BY cookieid ORDER BY createtime) AS last1
-FROM lxw1234;
+FROM jsm1234;
  
  
 cookieid createtime url rn last1
@@ -1531,7 +1531,7 @@ SELECT cookieid,
 createtime,
 url,
 FIRST_VALUE(url) OVER(PARTITION BY cookieid) AS first2
-FROM lxw1234;
+FROM jsm1234;
  
 cookieid createtime url first2
 ----------------------------------------------
@@ -1554,7 +1554,7 @@ SELECT cookieid,
 createtime,
 url,
 LAST_VALUE(url) OVER(PARTITION BY cookieid) AS last2
-FROM lxw1234;
+FROM jsm1234;
  
 cookieid createtime url last2
 ----------------------------------------------
@@ -1579,7 +1579,7 @@ url,
 ROW_NUMBER() OVER(PARTITION BY cookieid ORDER BY createtime) AS rn,
 LAST_VALUE(url) OVER(PARTITION BY cookieid ORDER BY createtime) AS last1,
 FIRST_VALUE(url) OVER(PARTITION BY cookieid ORDER BY createtime DESC) AS last2
-FROM lxw1234
+FROM jsm1234
 ORDER BY cookieid,createtime;
  
 cookieid createtime url rn last1 last2

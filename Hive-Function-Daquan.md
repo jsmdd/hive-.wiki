@@ -1411,22 +1411,22 @@ LAG(createtime,2) OVER(PARTITION BY cookieid ORDER BY createtime) AS last_2_time
 FROM jsm1234;
  
  
-cookieid createtime url rn last_1_time last_2_time
--------------------------------------------------------------------------------------------
-cookie1 2015-04-10 10:00:00 url1 1 1970-01-01 00:00:00 NULL
-cookie1 2015-04-10 10:00:02 url2 2 2015-04-10 10:00:00 NULL
-cookie1 2015-04-10 10:03:04 1url3 3 2015-04-10 10:00:02 2015-04-10 10:00:00
-cookie1 2015-04-10 10:10:00 url4 4 2015-04-10 10:03:04 2015-04-10 10:00:02
-cookie1 2015-04-10 10:50:01 url5 5 2015-04-10 10:10:00 2015-04-10 10:03:04
-cookie1 2015-04-10 10:50:05 url6 6 2015-04-10 10:50:01 2015-04-10 10:10:00
-cookie1 2015-04-10 11:00:00 url7 7 2015-04-10 10:50:05 2015-04-10 10:50:01
-cookie2 2015-04-10 10:00:00 url11 1 1970-01-01 00:00:00 NULL
-cookie2 2015-04-10 10:00:02 url22 2 2015-04-10 10:00:00 NULL
-cookie2 2015-04-10 10:03:04 1url33 3 2015-04-10 10:00:02 2015-04-10 10:00:00
-cookie2 2015-04-10 10:10:00 url44 4 2015-04-10 10:03:04 2015-04-10 10:00:02
-cookie2 2015-04-10 10:50:01 url55 5 2015-04-10 10:10:00 2015-04-10 10:03:04
-cookie2 2015-04-10 10:50:05 url66 6 2015-04-10 10:50:01 2015-04-10 10:10:00
-cookie2 2015-04-10 11:00:00 url77 7 2015-04-10 10:50:05 2015-04-10 10:50:01
+* cookieid createtime url rn last_1_time last_2_time
+* -------------------------------------------------------------------------------------------
+* cookie1 2015-04-10 10:00:00 url1 1 1970-01-01 00:00:00 NULL
+* cookie1 2015-04-10 10:00:02 url2 2 2015-04-10 10:00:00 NULL
+* cookie1 2015-04-10 10:03:04 1url3 3 2015-04-10 10:00:02 2015-04-10 10:00:00
+* cookie1 2015-04-10 10:10:00 url4 4 2015-04-10 10:03:04 2015-04-10 10:00:02
+* cookie1 2015-04-10 10:50:01 url5 5 2015-04-10 10:10:00 2015-04-10 10:03:04
+* cookie1 2015-04-10 10:50:05 url6 6 2015-04-10 10:50:01 2015-04-10 10:10:00
+* cookie1 2015-04-10 11:00:00 url7 7 2015-04-10 10:50:05 2015-04-10 10:50:01
+* cookie2 2015-04-10 10:00:00 url11 1 1970-01-01 00:00:00 NULL
+* cookie2 2015-04-10 10:00:02 url22 2 2015-04-10 10:00:00 NULL
+* cookie2 2015-04-10 10:03:04 1url33 3 2015-04-10 10:00:02 2015-04-10 10:00:00
+* cookie2 2015-04-10 10:10:00 url44 4 2015-04-10 10:03:04 2015-04-10 10:00:02
+* cookie2 2015-04-10 10:50:01 url55 5 2015-04-10 10:10:00 2015-04-10 10:03:04
+* cookie2 2015-04-10 10:50:05 url66 6 2015-04-10 10:50:01 2015-04-10 10:10:00
+* cookie2 2015-04-10 11:00:00 url77 7 2015-04-10 10:50:05 2015-04-10 10:50:01
  
  
 last_1_time: 指定了往上第1行的值，default为'1970-01-01 00:00:00' 
@@ -1453,22 +1453,22 @@ LEAD(createtime,2) OVER(PARTITION BY cookieid ORDER BY createtime) AS next_2_tim
 FROM jsm1234;
  
  
-cookieid createtime url rn next_1_time next_2_time
--------------------------------------------------------------------------------------------
-cookie1 2015-04-10 10:00:00 url1 1 2015-04-10 10:00:02 2015-04-10 10:03:04
-cookie1 2015-04-10 10:00:02 url2 2 2015-04-10 10:03:04 2015-04-10 10:10:00
-cookie1 2015-04-10 10:03:04 1url3 3 2015-04-10 10:10:00 2015-04-10 10:50:01
-cookie1 2015-04-10 10:10:00 url4 4 2015-04-10 10:50:01 2015-04-10 10:50:05
-cookie1 2015-04-10 10:50:01 url5 5 2015-04-10 10:50:05 2015-04-10 11:00:00
-cookie1 2015-04-10 10:50:05 url6 6 2015-04-10 11:00:00 NULL
-cookie1 2015-04-10 11:00:00 url7 7 1970-01-01 00:00:00 NULL
-cookie2 2015-04-10 10:00:00 url11 1 2015-04-10 10:00:02 2015-04-10 10:03:04
-cookie2 2015-04-10 10:00:02 url22 2 2015-04-10 10:03:04 2015-04-10 10:10:00
-cookie2 2015-04-10 10:03:04 1url33 3 2015-04-10 10:10:00 2015-04-10 10:50:01
-cookie2 2015-04-10 10:10:00 url44 4 2015-04-10 10:50:01 2015-04-10 10:50:05
-cookie2 2015-04-10 10:50:01 url55 5 2015-04-10 10:50:05 2015-04-10 11:00:00
-cookie2 2015-04-10 10:50:05 url66 6 2015-04-10 11:00:00 NULL
-cookie2 2015-04-10 11:00:00 url77 7 1970-01-01 00:00:00 NULL
+* cookieid createtime url rn next_1_time next_2_time
+* -------------------------------------------------------------------------------------------
+* cookie1 2015-04-10 10:00:00 url1 1 2015-04-10 10:00:02 2015-04-10 10:03:04
+* cookie1 2015-04-10 10:00:02 url2 2 2015-04-10 10:03:04 2015-04-10 10:10:00
+* cookie1 2015-04-10 10:03:04 1url3 3 2015-04-10 10:10:00 2015-04-10 10:50:01
+* cookie1 2015-04-10 10:10:00 url4 4 2015-04-10 10:50:01 2015-04-10 10:50:05
+* cookie1 2015-04-10 10:50:01 url5 5 2015-04-10 10:50:05 2015-04-10 11:00:00
+* cookie1 2015-04-10 10:50:05 url6 6 2015-04-10 11:00:00 NULL
+* cookie1 2015-04-10 11:00:00 url7 7 1970-01-01 00:00:00 NULL
+* cookie2 2015-04-10 10:00:00 url11 1 2015-04-10 10:00:02 2015-04-10 10:03:04
+* cookie2 2015-04-10 10:00:02 url22 2 2015-04-10 10:03:04 2015-04-10 10:10:00
+* cookie2 2015-04-10 10:03:04 1url33 3 2015-04-10 10:10:00 2015-04-10 10:50:01
+* cookie2 2015-04-10 10:10:00 url44 4 2015-04-10 10:50:01 2015-04-10 10:50:05
+* cookie2 2015-04-10 10:50:01 url55 5 2015-04-10 10:50:05 2015-04-10 11:00:00
+* cookie2 2015-04-10 10:50:05 url66 6 2015-04-10 11:00:00 NULL
+* cookie2 2015-04-10 11:00:00 url77 7 1970-01-01 00:00:00 NULL
  
 --逻辑与LAG一样，只不过LAG是往上，LEAD是往下。
 FIRST_VALUE
@@ -1482,23 +1482,23 @@ ROW_NUMBER() OVER(PARTITION BY cookieid ORDER BY createtime) AS rn,
 FIRST_VALUE(url) OVER(PARTITION BY cookieid ORDER BY createtime) AS first1
 FROM jsm1234;
  
-cookieid createtime url rn first1
----------------------------------------------------------
-cookie1 2015-04-10 10:00:00 url1 1 url1
-cookie1 2015-04-10 10:00:02 url2 2 url1
-cookie1 2015-04-10 10:03:04 1url3 3 url1
-cookie1 2015-04-10 10:10:00 url4 4 url1
-cookie1 2015-04-10 10:50:01 url5 5 url1
-cookie1 2015-04-10 10:50:05 url6 6 url1
-cookie1 2015-04-10 11:00:00 url7 7 url1
-cookie2 2015-04-10 10:00:00 url11 1 url11
-cookie2 2015-04-10 10:00:02 url22 2 url11
-cookie2 2015-04-10 10:03:04 1url33 3 url11
-cookie2 2015-04-10 10:10:00 url44 4 url11
-cookie2 2015-04-10 10:50:01 url55 5 url11
-cookie2 2015-04-10 10:50:05 url66 6 url11
-cookie2 2015-04-10 11:00:00 url77 7 url11
-LAST_VALUE
+* cookieid createtime url rn first1
+* ---------------------------------------------------------
+* cookie1 2015-04-10 10:00:00 url1 1 url1
+* cookie1 2015-04-10 10:00:02 url2 2 url1
+* cookie1 2015-04-10 10:03:04 1url3 3 url1
+* cookie1 2015-04-10 10:10:00 url4 4 url1
+* cookie1 2015-04-10 10:50:01 url5 5 url1
+* cookie1 2015-04-10 10:50:05 url6 6 url1
+* cookie1 2015-04-10 11:00:00 url7 7 url1
+* cookie2 2015-04-10 10:00:00 url11 1 url11
+* cookie2 2015-04-10 10:00:02 url22 2 url11
+* cookie2 2015-04-10 10:03:04 1url33 3 url11
+* cookie2 2015-04-10 10:10:00 url44 4 url11
+* cookie2 2015-04-10 10:50:01 url55 5 url11
+* cookie2 2015-04-10 10:50:05 url66 6 url11
+* cookie2 2015-04-10 11:00:00 url77 7 url11
+* LAST_VALUE
 
 取分组内排序后，截止到当前行，最后一个值
 
@@ -1510,22 +1510,22 @@ LAST_VALUE(url) OVER(PARTITION BY cookieid ORDER BY createtime) AS last1
 FROM jsm1234;
  
  
-cookieid createtime url rn last1
------------------------------------------------------------------
-cookie1 2015-04-10 10:00:00 url1 1 url1
-cookie1 2015-04-10 10:00:02 url2 2 url2
-cookie1 2015-04-10 10:03:04 1url3 3 1url3
-cookie1 2015-04-10 10:10:00 url4 4 url4
-cookie1 2015-04-10 10:50:01 url5 5 url5
-cookie1 2015-04-10 10:50:05 url6 6 url6
-cookie1 2015-04-10 11:00:00 url7 7 url7
-cookie2 2015-04-10 10:00:00 url11 1 url11
-cookie2 2015-04-10 10:00:02 url22 2 url22
-cookie2 2015-04-10 10:03:04 1url33 3 1url33
-cookie2 2015-04-10 10:10:00 url44 4 url44
-cookie2 2015-04-10 10:50:01 url55 5 url55
-cookie2 2015-04-10 10:50:05 url66 6 url66
-cookie2 2015-04-10 11:00:00 url77 7 url77
+* cookieid createtime url rn last1
+* -----------------------------------------------------------------
+* cookie1 2015-04-10 10:00:00 url1 1 url1
+* cookie1 2015-04-10 10:00:02 url2 2 url2
+* cookie1 2015-04-10 10:03:04 1url3 3 1url3
+* cookie1 2015-04-10 10:10:00 url4 4 url4
+* cookie1 2015-04-10 10:50:01 url5 5 url5
+* cookie1 2015-04-10 10:50:05 url6 6 url6
+* cookie1 2015-04-10 11:00:00 url7 7 url7
+* cookie2 2015-04-10 10:00:00 url11 1 url11
+* cookie2 2015-04-10 10:00:02 url22 2 url22
+* cookie2 2015-04-10 10:03:04 1url33 3 1url33
+* cookie2 2015-04-10 10:10:00 url44 4 url44
+* cookie2 2015-04-10 10:50:01 url55 5 url55
+* cookie2 2015-04-10 10:50:05 url66 6 url66
+* cookie2 2015-04-10 11:00:00 url77 7 url77
 如果不指定ORDER BY，则默认按照记录在文件中的偏移量进行排序，会出现错误的结果
 SELECT cookieid,
 createtime,
@@ -1533,22 +1533,22 @@ url,
 FIRST_VALUE(url) OVER(PARTITION BY cookieid) AS first2
 FROM jsm1234;
  
-cookieid createtime url first2
-----------------------------------------------
-cookie1 2015-04-10 10:00:02 url2 url2
-cookie1 2015-04-10 10:00:00 url1 url2
-cookie1 2015-04-10 10:03:04 1url3 url2
-cookie1 2015-04-10 10:50:05 url6 url2
-cookie1 2015-04-10 11:00:00 url7 url2
-cookie1 2015-04-10 10:10:00 url4 url2
-cookie1 2015-04-10 10:50:01 url5 url2
-cookie2 2015-04-10 10:00:02 url22 url22
-cookie2 2015-04-10 10:00:00 url11 url22
-cookie2 2015-04-10 10:03:04 1url33 url22
-cookie2 2015-04-10 10:50:05 url66 url22
-cookie2 2015-04-10 11:00:00 url77 url22
-cookie2 2015-04-10 10:10:00 url44 url22
-cookie2 2015-04-10 10:50:01 url55 url22
+* cookieid createtime url first2
+* ----------------------------------------------
+* cookie1 2015-04-10 10:00:02 url2 url2
+* cookie1 2015-04-10 10:00:00 url1 url2
+* cookie1 2015-04-10 10:03:04 1url3 url2
+* cookie1 2015-04-10 10:50:05 url6 url2
+* cookie1 2015-04-10 11:00:00 url7 url2
+* cookie1 2015-04-10 10:10:00 url4 url2
+* cookie1 2015-04-10 10:50:01 url5 url2
+* cookie2 2015-04-10 10:00:02 url22 url22
+* cookie2 2015-04-10 10:00:00 url11 url22
+* cookie2 2015-04-10 10:03:04 1url33 url22
+* cookie2 2015-04-10 10:50:05 url66 url22
+* cookie2 2015-04-10 11:00:00 url77 url22
+* cookie2 2015-04-10 10:10:00 url44 url22
+* cookie2 2015-04-10 10:50:01 url55 url22
  
 SELECT cookieid,
 createtime,
@@ -1556,22 +1556,22 @@ url,
 LAST_VALUE(url) OVER(PARTITION BY cookieid) AS last2
 FROM jsm1234;
  
-cookieid createtime url last2
-----------------------------------------------
-cookie1 2015-04-10 10:00:02 url2 url5
-cookie1 2015-04-10 10:00:00 url1 url5
-cookie1 2015-04-10 10:03:04 1url3 url5
-cookie1 2015-04-10 10:50:05 url6 url5
-cookie1 2015-04-10 11:00:00 url7 url5
-cookie1 2015-04-10 10:10:00 url4 url5
-cookie1 2015-04-10 10:50:01 url5 url5
-cookie2 2015-04-10 10:00:02 url22 url55
-cookie2 2015-04-10 10:00:00 url11 url55
-cookie2 2015-04-10 10:03:04 1url33 url55
-cookie2 2015-04-10 10:50:05 url66 url55
-cookie2 2015-04-10 11:00:00 url77 url55
-cookie2 2015-04-10 10:10:00 url44 url55
-cookie2 2015-04-10 10:50:01 url55 url55
+* cookieid createtime url last2
+* ----------------------------------------------
+* cookie1 2015-04-10 10:00:02 url2 url5
+* cookie1 2015-04-10 10:00:00 url1 url5
+* cookie1 2015-04-10 10:03:04 1url3 url5
+* cookie1 2015-04-10 10:50:05 url6 url5
+* cookie1 2015-04-10 11:00:00 url7 url5
+* cookie1 2015-04-10 10:10:00 url4 url5
+* cookie1 2015-04-10 10:50:01 url5 url5
+* cookie2 2015-04-10 10:00:02 url22 url55
+* cookie2 2015-04-10 10:00:00 url11 url55
+* cookie2 2015-04-10 10:03:04 1url33 url55
+* cookie2 2015-04-10 10:50:05 url66 url55
+* cookie2 2015-04-10 11:00:00 url77 url55
+* cookie2 2015-04-10 10:10:00 url44 url55
+* cookie2 2015-04-10 10:50:01 url55 url55
 如果想要取分组内排序后最后一个值，则需要变通一下：
 SELECT cookieid,
 createtime,
@@ -1582,19 +1582,19 @@ FIRST_VALUE(url) OVER(PARTITION BY cookieid ORDER BY createtime DESC) AS last2
 FROM jsm1234
 ORDER BY cookieid,createtime;
  
-cookieid createtime url rn last1 last2
--------------------------------------------------------------
-cookie1 2015-04-10 10:00:00 url1 1 url1 url7
-cookie1 2015-04-10 10:00:02 url2 2 url2 url7
-cookie1 2015-04-10 10:03:04 1url3 3 1url3 url7
-cookie1 2015-04-10 10:10:00 url4 4 url4 url7
-cookie1 2015-04-10 10:50:01 url5 5 url5 url7
-cookie1 2015-04-10 10:50:05 url6 6 url6 url7
-cookie1 2015-04-10 11:00:00 url7 7 url7 url7
-cookie2 2015-04-10 10:00:00 url11 1 url11 url77
-cookie2 2015-04-10 10:00:02 url22 2 url22 url77
-cookie2 2015-04-10 10:03:04 1url33 3 1url33 url77
-cookie2 2015-04-10 10:10:00 url44 4 url44 url77
-cookie2 2015-04-10 10:50:01 url55 5 url55 url77
-cookie2 2015-04-10 10:50:05 url66 6 url66 url77
-cookie2 2015-04-10 11:00:00 url77 7 url77 url77
+* cookieid createtime url rn last1 last2
+* -------------------------------------------------------------
+* cookie1 2015-04-10 10:00:00 url1 1 url1 url7
+* cookie1 2015-04-10 10:00:02 url2 2 url2 url7
+* cookie1 2015-04-10 10:03:04 1url3 3 1url3 url7
+* cookie1 2015-04-10 10:10:00 url4 4 url4 url7
+* cookie1 2015-04-10 10:50:01 url5 5 url5 url7
+* cookie1 2015-04-10 10:50:05 url6 6 url6 url7
+* cookie1 2015-04-10 11:00:00 url7 7 url7 url7
+* cookie2 2015-04-10 10:00:00 url11 1 url11 url77
+* cookie2 2015-04-10 10:00:02 url22 2 url22 url77
+* cookie2 2015-04-10 10:03:04 1url33 3 1url33 url77
+* cookie2 2015-04-10 10:10:00 url44 4 url44 url77
+* cookie2 2015-04-10 10:50:01 url55 5 url55 url77
+* cookie2 2015-04-10 10:50:05 url66 6 url66 url77
+* cookie2 2015-04-10 11:00:00 url77 7 url77 url77
